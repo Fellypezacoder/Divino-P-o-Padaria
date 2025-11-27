@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divino Pães</title>
+  <style>
+    :root {
+      --primary: #ff7a00;
+      --primary-dark: #e06900;
+      --primary-light: #fff6ec;
+      --text: #2b2b2b;
+      --white: #fff;
+      --gray: #f5f5f5;
+      --dark: #333;
+      --background: #fff6ec;
+      --card-bg: #fff;
+    }
+
+    /* Modo Noturno */
+    body.dark-mode {
+      --primary: #ff8c1a;
+      --primary-dark: #ff7a00;
+      --primary-light: #1a1a1a;
+      --text: #f0f0f0;
+      --white: #2d2d2d;
+      --gray: #3d3d3d;
+      --dark: #f0f0f0;
+      --background: #1a1a1a;
+      --card-bg: #2d2d2d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- ACESSIBILIDADE ---------- */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: var(--white);
+      padding: 8px;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* ---------- CABEÇALHO ---------- */
+    .site-header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .site-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .site-tag {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .menu-list {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    .menu-list a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .menu-list a:hover {
+      opacity: 0.8;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .mode-toggle {
+      background: transparent;
+      color: var(--white);
+      font-size: 1.2rem;
+      padding: 8px 12px;
+      border: 2px solid var(--white);
+    }
+
+    .mode-toggle:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .btn-buy {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-buy:hover {
+      background: #ffd1a1;
+      transform: translateY(-2px);
+    }
+
+    /* ---------- MODAL CARRINHO ---------- */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.show {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .modal-title {
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text);
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-modal:hover {
+      background: var(--gray);
+    }
+
+    .cart-items {
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--gray);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .item-image {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .item-details h4 {
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .item-price {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity-btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .quantity-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .quantity {
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .remove-item {
+      background: #ff4444;
+      color: var(--white);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .remove-item:hover {
+      background: #cc0000;
+    }
+
+    .cart-total {
+      text-align: right;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid var(--primary);
+    }
+
+    .total-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .checkout-btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--text);
+    }
+
+    .empty-cart p {
+      margin-bottom: 20px;
+    }
+
+    /* ---------- HAMBURGUER MENU ---------- */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .hamburger-box {
+      width: 25px;
+      height: 18px;
+      display: inline-block;
+      position: relative;
+    }
+
+    .hamburger-inner {
+      width: 100%;
+      height: 2px;
+      background: var(--white);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: all 0.3s;
+    }
+
+    .hamburger-inner::before,
+    .hamburger-inner::after {
+      content: '';
+      width: 100%;
+      height: 2px;
+      background: var(--white);
+      position: absolute;
+      left: 0;
+      transition: all 0.3s;
+    }
+
+    .hamburger-inner::before {
+      top: -6px;
+    }
+
+    .hamburger-inner::after {
+      top: 6px;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-text h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: var(--text);
+    }
+
+    .btn-accent {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-accent:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* ---------- PRODUTOS ---------- */
+    .produtos {
+      padding: 80px 0;
+    }
+
+    .produtos h3 {
+      font-size: 2rem;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .card h4 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 15px;
+    }
+
+    .add-to-cart {
+      background: var(--primary);
+      color: var(--white);
+      width: 100%;
+      border: none;
+    }
+
+    .add-to-cart:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ---------- SOBRE E CONTATO ---------- */
+    .sobre, .contato {
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .sobre h3, .contato h3 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 30px;
+    }
+
+    .sobre p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+      background: var(--card-bg);
+      color: var(--text);
+      border-color: var(--gray);
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ---------- RODAPÉ ---------- */
+    .site-footer {
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 40px 0;
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-footer a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- LOGIN PAGE ---------- */
+    .login-page {
+      background: linear-gradient(135deg, #ff8c00, #ff6600);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .login-card {
+      background: #fff;
+      width: 380px;
+      padding: 40px 35px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-card h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .login-card label {
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 18px;
+      font-size: 15px;
+      transition: 0.3s;
+      box-sizing: border-box;
+    }
+
+    .login-card input:focus {
+      border-color: orange;
+      box-shadow: 0 0 5px rgb(253, 169, 13);
+    }
+
+    .login-card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ff7300;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-card button:hover {
+      background: rgb(250, 166, 10);
+      transform: translateY(-2px);
+    }
+
+    .msg {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      height: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: #ff7300;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- RESPONSIVO ---------- */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .top-nav {
+        position: relative;
+      }
+
+      .menu-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      }
+
+      .menu-list.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .cart-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .item-info {
+        flex-direction: column;
+      }
+
+      .modal-content {
+        padding: 20px;
+      }
+
+      .login-card {
+        width: 90%;
+        max-width: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Página de Login -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <h2>Login - Divino Pães</h2>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Digite seu email" />
+
+      <label for="senha">Senha:</label>
+      <input type="password" id="senha" placeholder="Digite sua senha" />
+
+      <button onclick="fazerLogin()">Entrar</button>
+
+      <div class="msg" id="mensagem"></div>
+
+      <div class="register-link">
+        Não tem conta? <a href="#" onclick="criarConta()">Cadastre-se</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Página Principal (inicialmente oculta) -->
+  <div id="mainPage" style="display: none;">
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <div class="brand" aria-label="Marca Divino Pães">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.DloAkR44rg0TzFQskZGFqwHaHa?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo Divino Pães" width="60" height="60" style="border-radius: 8px;">
+          <div>
+            <h1 class="site-title">Divino Pães</h1>
+            <p class="site-tag">O melhor da Bahia</p>
+          </div>
+        </div>
+
+        <nav class="top-nav" role="navigation" aria-label="Navegação principal">
+          <button id="menuToggle" class="hamburger" aria-expanded="false" aria-controls="menuList" aria-label="Abrir menu">
+            <span class="hamburger-box"><span class="hamburger-inner"></span></span>
+          </button>
+
+          <ul id="menuList" class="menu-list">
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="#" onclick="logout()">Sair</a></li>
+          </ul>
+
+          <div class="header-actions">
+            <button id="darkToggle" class="btn mode-toggle" aria-pressed="false" aria-label="Ativar modo noturno">🌙</button>
+            <button id="cartButton" class="btn btn-buy">
+              🛒 Comprar <span id="cartCount">0</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container" role="main">
+      <section class="hero" aria-label="Destaque">
+        <div class="hero-text">
+          <h2>O sabor que acolhe você</h2>
+          <p>Receitas artesanais, ingredientes selecionados e fornadas frescas diariamente.</p>
+          <a class="btn btn-accent" href="#produtos">Ver produtos</a>
+        </div>
+        <figure class="hero-media">
+          <img src="https://img.freepik.com/fotos-premium/cesta-de-pao-frances-pao-tradicional-brasileiro_538646-3911.jpg" alt="Pães na vitrine">
+        </figure>
+      </section>
+
+      <section id="produtos" class="produtos" aria-labelledby="produtos-title">
+        <h3 id="produtos-title">Produtos em destaque</h3>
+        <div class="grid" role="list">
+          <article class="card" role="listitem" tabindex="0">
+            <img src="https://img.freepik.com/fotos-premium/cesta-de-pao-frances-pao-tradicional-brasileiro_538646-3911.jpg" alt="Pão Francês">
+            <h4>Pão Francês</h4>
+            <p class="price">R$ 0,80 un.</p>
+            <button class="btn add-to-cart" data-product="Pão Francês" data-price="0.80" data-image="https://img.freepik.com/fotos-premium/cesta-de-pao-frances-pao-tradicional-brasileiro_538646-3911.jpg">
+              Adicionar
+            </button>
+          </article>
+
+          <article class="card" role="listitem" tabindex="0">
+            <img src="https://guiadacozinha.com.br/wp-content/uploads/2022/04/broa-de-milho.jpg" alt="Broa de Milho">
+            <h4>Broa de Milho</h4>
+            <p class="price">R$ 5,00</p>
+            <button class="btn add-to-cart" data-product="Broa de Milho" data-price="5.00" data-image="https://guiadacozinha.com.br/wp-content/uploads/2022/04/broa-de-milho.jpg">
+              Adicionar
+            </button>
+          </article>
+
+          <article class="card" role="listitem" tabindex="0">
+            <img src="https://img.freepik.com/premium-photo/bun-bread-roll-simple-baked-food-pastry-snack_1061358-81520.jpg" alt="Rosca Doce">
+            <h4>Rosca Doce</h4>
+            <p class="price">R$ 8,00</p>
+            <button class="btn add-to-cart" data-product="Rosca Doce" data-price="8.00" data-image="https://img.freepik.com/premium-photo/bun-bread-roll-simple-baked-food-pastry-snack_1061358-81520.jpg">
+              Adicionar
+            </button>
+          </article>
+
+          <article class="card" role="listitem" tabindex="0">
+            <img src="https://specialepaes.com/wp-content/uploads/2020/01/pao-integral-saudavel-blog-speciale-fortaleza.jpg" alt="Pão Integral">
+            <h4>Pão Integral</h4>
+            <p class="price">R$ 6,50</p>
+            <button class="btn add-to-cart" data-product="Pão Integral" data-price="6.50" data-image="https://specialepaes.com/wp-content/uploads/2020/01/pao-integral-saudavel-blog-speciale-fortaleza.jpg">
+              Adicionar
+            </button>
+          </article>
+
+          <article class="card" role="listitem" tabindex="0">
+            <img src="https://talitandoreceitas.com.br/wp-content/uploads/2021/08/pao-de-queijo-1.jpg" alt="Pão de Queijo">
+            <h4>Pão de Queijo</h4>
+            <p class="price">R$ 2,00 un.</p>
+            <button class="btn add-to-cart" data-product="Pão de Queijo" data-price="2.00" data-image="https://talitandoreceitas.com.br/wp-content/uploads/2021/08/pao-de-queijo-1.jpg">
+              Adicionar
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section id="sobre" class="sobre" aria-labelledby="sobre-title">
+        <h3 id="sobre-title">Sobre a Padaria</h3>
+        <p>Na Divino Pães unimos tradição e técnica para oferecer pães saborosos todos os dias. Trabalhamos com fornecedores locais e preparo artesanal.</p>
+      </section>
+
+      <section id="contato" class="contato" aria-labelledby="contato-title">
+        <h3 id="contato-title">Fale conosco</h3>
+        <form id="contactForm" aria-label="Formulário de contato">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- MODAL DO CARRINHO -->
+    <div id="cartModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle" class="modal-title">Seu Carrinho</h3>
+          <button class="close-modal" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+          <!-- Itens do carrinho serão inseridos aqui -->
+          <div class="empty-cart">
+            <p>Seu carrinho está vazio</p>
+            <button class="btn btn-accent" onclick="closeCart()">Continuar Comprando</button>
+          </div>
+        </div>
+        
+        <div class="cart-total" id="cartTotal" style="display: none;">
+          <p>Total: <span class="total-price" id="totalPrice">R$ 0,00</span></p>
+          <button class="checkout-btn" onclick="finalizarPedido()">Finalizar Pedido</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Divino Pães — Todos os direitos reservados.</p>
+        <p><a href="#" aria-label="Política de privacidade">Política de privacidade</a></p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script>
+    // Variáveis globais
+    let cart = [];
+    let eventListenersInitialized = false;
+
+    // Verificar se o usuário já está logado
+    window.addEventListener('DOMContentLoaded', () => {
+      const isLoggedIn = localStorage.getItem('isLoggedIn');
+      if (isLoggedIn === 'true') {
+        showMainPage();
+      }
+      
+      // Ano atual no footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // Funções de login
+    function fazerLogin() {
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value.trim();
+      const msg = document.getElementById("mensagem");
+
+      // Reset message
+      msg.className = 'msg';
+      msg.textContent = '';
+
+      if (!email || !senha) {
+        msg.textContent = "Preencha todos os campos.";
+        msg.className = 'msg error';
+        return;
+      }
+
+      const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailValido.test(email)) {
+        msg.textContent = "Email inválido.";
+        msg.className = 'msg error';
+        return;
+      }
+
+      // LOGIN DE TESTE
+      if (email === "client12@gmail.com" && senha === "12345") {
+        msg.textContent = "Login realizado com sucesso!";
+        msg.className = 'msg success';
+
+        // Salvar estado de login
+        localStorage.setItem('isLoggedIn', 'true');
+
+        // REDIRECIONAMENTO
+        setTimeout(() => {
+          showMainPage();
+        }, 800);
+
+      } else {
+        msg.textContent = "Email ou senha incorretos.";
+        msg.className = 'msg error';
+      }
+    }
+
+    function criarConta() {
+      alert('Sistema de cadastro em desenvolvimento! Use:\nEmail: client12@gmail.com\nSenha: 12345');
+    }
+
+    function logout() {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('darkMode');
+      loginPage.style.display = 'flex';
+      mainPage.style.display = 'none';
+      eventListenersInitialized = false;
+    }
+
+    function showMainPage() {
+      const loginPage = document.getElementById('loginPage');
+      const mainPage = document.getElementById('mainPage');
+      
+      loginPage.style.display = 'none';
+      mainPage.style.display = 'block';
+      
+      if (!eventListenersInitialized) {
+        initializeMainPage();
+        eventListenersInitialized = true;
+      }
+    }
+
+    // Inicializar página principal
+    function initializeMainPage() {
+      // Menu mobile toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const menuList = document.getElementById('menuList');
+
+      if (menuToggle && menuList) {
+        menuToggle.addEventListener('click', () => {
+          const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+          menuToggle.setAttribute('aria-expanded', !isExpanded);
+          menuList.classList.toggle('active');
+        });
+      }
+
+      // Dark mode toggle - CORRIGIDO
+      const darkToggle = document.getElementById('darkToggle');
+      const savedMode = localStorage.getItem('darkMode');
+      
+      if (savedMode === 'enabled') {
+        document.body.classList.add('dark-mode');
+        darkToggle.setAttribute('aria-pressed', 'true');
+        darkToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark-mode');
+        darkToggle.setAttribute('aria-pressed', 'false');
+        darkToggle.textContent = '🌙';
+      }
+
+      if (darkToggle) {
+        // Remover event listeners anteriores para evitar duplicação
+        darkToggle.replaceWith(darkToggle.cloneNode(true));
+        const newDarkToggle = document.getElementById('darkToggle');
+        
+        newDarkToggle.addEventListener('click', () => {
+          document.body.classList.toggle('dark-mode');
+          
+          const isDarkMode = document.body.classList.contains('dark-mode');
+          newDarkToggle.setAttribute('aria-pressed', isDarkMode);
+          newDarkToggle.textContent = isDarkMode ? '☀️' : '🌙';
+          
+          localStorage.setItem('darkMode', isDarkMode ? 'enabled' : 'disabled');
+        });
+      }
+
+      // Adicionar ao carrinho - CORRIGIDO (evitar duplicação)
+      const addToCartButtons = document.querySelectorAll('.add-to-cart');
+      const toast = document.getElementById('toast');
+
+      // Remover event listeners anteriores
+      addToCartButtons.forEach(button => {
+        button.replaceWith(button.cloneNode(true));
+      });
+
+      // Adicionar novos event listeners
+      const newAddToCartButtons = document.querySelectorAll('.add-to-cart');
+      newAddToCartButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const product = button.getAttribute('data-product');
+          const price = parseFloat(button.getAttribute('data-price'));
+          const image = button.getAttribute('data-image');
+          
+          addToCart(product, price, image);
+          
+          if (toast) {
+            toast.textContent = `${product} adicionado ao carrinho!`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+              toast.classList.remove('show');
+            }, 3000);
+          }
+        });
+      });
+
+      // Event listeners do carrinho
+      const cartButton = document.getElementById('cartButton');
+      if (cartButton) {
+        cartButton.replaceWith(cartButton.cloneNode(true));
+        const newCartButton = document.getElementById('cartButton');
+        newCartButton.addEventListener('click', openCart);
+      }
+
+      const closeModalBtn = document.querySelector('.close-modal');
+      if (closeModalBtn) {
+        closeModalBtn.replaceWith(closeModalBtn.cloneNode(true));
+        const newCloseModalBtn = document.querySelector('.close-modal');
+        newCloseModalBtn.addEventListener('click', closeCart);
+      }
+
+      const cartModal = document.getElementById('cartModal');
+      if (cartModal) {
+        cartModal.replaceWith(cartModal.cloneNode(true));
+        const newCartModal = document.getElementById('cartModal');
+        newCartModal.addEventListener('click', (e) => {
+          if (e.target === newCartModal) {
+            closeCart();
+          }
+        });
+      }
+
+      // Form submission
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.replaceWith(contactForm.cloneNode(true));
+        const newContactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+        
+        newContactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (toast) {
+            toast.textContent = 'Mensagem enviada com sucesso!';
+            toast.classList.add('show');
+            newContactForm.reset();
+            
+            setTimeout(() => {
+              toast.classList.remove('show');
+            }, 3000);
+          }
+        });
+      }
+
+      // Atualizar carrinho
+      updateCart();
+    }
+
+    // Allow form submission with Enter key
+    document.addEventListener('keypress', function(e) {
+      const loginPage = document.getElementById('loginPage');
+      if (e.key === 'Enter' && loginPage.style.display !== 'none') {
+        fazerLogin();
+      }
+    });
+
+    // Funções do carrinho
+    function addToCart(product, price, image) {
+      const existingItem = cart.find(item => item.product === product);
+      
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({
+          product,
+          price,
+          image,
+          quantity: 1
+        });
+      }
+      
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartCount = document.getElementById('cartCount');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const totalPrice = document.getElementById('totalPrice');
+      
+      // Atualizar contador
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+      }
+      
+      // Atualizar modal do carrinho
+      if (cart.length === 0) {
+        if (cartItems) {
+          cartItems.innerHTML = `
+            <div class="empty-cart">
+              <p>Seu carrinho está vazio</p>
+              <button class="btn btn-accent" onclick="closeCart()">Continuar Comprando</button>
+            </div>
+          `;
+        }
+        if (cartTotal) {
+          cartTotal.style.display = 'none';
+        }
+      } else {
+        if (cartItems) {
+          cartItems.innerHTML = cart.map(item => `
+            <div class="cart-item">
+              <div class="item-info">
+                <img src="${item.image}" alt="${item.product}" class="item-image">
+                <div class="item-details">
+                  <h4>${item.product}</h4>
+                  <p class="item-price">R$ ${item.price.toFixed(2)}</p>
+                </div>
+              </div>
+              <div class="item-quantity">
+                <button class="quantity-btn" onclick="decreaseQuantity('${item.product}')">-</button>
+                <span class="quantity">${item.quantity}</span>
+                <button class="quantity-btn" onclick="increaseQuantity('${item.product}')">+</button>
+                <button class="remove-item" onclick="removeFromCart('${item.product}')">Remover</button>
+              </div>
+            </div>
+          `).join('');
+        }
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        if (totalPrice) {
+          totalPrice.textContent = `R$ ${total.toFixed(2)}`;
+        }
+        if (cartTotal) {
+          cartTotal.style.display = 'block';
+        }
+      }
+    }
+
+    function increaseQuantity(product) {
+      const item = cart.find(item => item.product === product);
+      if (item) {
+        item.quantity++;
+        updateCart();
+      }
+    }
+
+    function decreaseQuantity(product) {
+      const item = cart.find(item => item.product === product);
+      if (item && item.quantity > 1) {
+        item.quantity--;
+        updateCart();
+      } else {
+        removeFromCart(product);
+      }
+    }
+
+    function removeFromCart(product) {
+      cart = cart.filter(item => item.product !== product);
+      updateCart();
+    }
+
+    function openCart() {
+      const cartModal = document.getElementById('cartModal');
+      if (cartModal) {
+        cartModal.classList.add('show');
+        cartModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCart() {
+      const cartModal = document.getElementById('cartModal');
+      if (cartModal) {
+        cartModal.classList.remove('show');
+        cartModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function finalizarPedido() {
+      if (cart.length === 0) return;
+      
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      alert(`Pedido finalizado!\nTotal: R$ ${total.toFixed(2)}\n\nObrigado pela compra!`);
+      
+      cart = [];
+      updateCart();
+      closeCart();
+    }
+  </script>
+</body>
+</html>
