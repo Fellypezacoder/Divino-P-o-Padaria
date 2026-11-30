@@ -25,6 +25,20 @@ app.get('/', (req, res) => {
   res.json({ mensagem: 'API Divino Pães no ar', documentacao: '/api-docs', recurso: '/produtos' });
 });
 
+// ---------- Log das requisições (aparece no terminal / logs da Vercel) ----------
+mongoose.set('debug', (coleção, método, ...args) => {
+  console.log(`[DB] ${coleção}.${método}(${args.map((a) => JSON.stringify(a)).join(', ')})`);
+});
+
+app.use((req, res, next) => {
+  const inicio = Date.now();
+  const corpo = ['POST', 'PUT'].includes(req.method) ? ` body=${JSON.stringify(req.body)}` : '';
+  res.on('finish', () => {
+    console.log(`[REQ] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - inicio}ms)${corpo}`);
+  });
+  next();
+});
+
 // ---------- Conexão com o MongoDB (reaproveitada em ambiente serverless) ----------
 let conexao = null;
 function conectar() {
